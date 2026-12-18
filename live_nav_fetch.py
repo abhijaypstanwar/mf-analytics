@@ -62,15 +62,25 @@ def save(code, label):
     return df
 
 
-if __name__ == "__main__":
-    print("== Task 4: HDFC Top 100 Direct ==")
-    for c, l in PRIMARY.items():
-        save(c, l)
-    print("\n== Task 5: 5 key schemes ==")
-    frames = []
-    for c, l in KEY_SCHEMES.items():
-        frames.append(save(c, l))
+def run(schemes):
+    """Fetch each scheme independently; one failure never stops the rest."""
+    ok, failed, frames = [], {}, []
+    for c, l in schemes.items():
+        try:
+            frames.append(save(c, l))
+            ok.append(c)
+        except Exception as e:  # noqa: BLE001 - log and continue
+            failed[c] = str(e)
+            print(f"  SKIPPED {c} {l}: {e}")
         time.sleep(1)  # be polite to the free API
-    allnav = pd.concat(frames)
-    allnav.to_csv(RAW / "live_nav_key_schemes.csv", index=False)
-    print(f"\nCombined: {len(allnav)} rows -> data/raw/live_nav_key_schemes.csv")
+    return ok, failed, frames
+
+
+if __name__ == "__main__":
+    ok, failed, frames = run({**PRIMARY, **KEY_SCHEMES})
+    if frames:
+        allnav = pd.concat(frames)
+        allnav.to_csv(RAW / "live_nav_all_fetched.csv", index=False)
+        print(f"\nCombined: {len(allnav)} rows -> data/raw/live_nav_all_fetched.csv")
+    print(f"\nSUMMARY: {len(ok)} ok {ok} | {len(failed)} failed {list(failed)}")
+    raise SystemExit(1 if failed else 0)
