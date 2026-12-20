@@ -5,11 +5,13 @@ Python + SQL + dashboard project analysing Indian mutual fund data (10 AMCs, 40 
 ## Project layout
 ```
 data/raw/          original CSVs (01-10) + live NAV downloads (live_nav_*.csv)
-data/processed/    typed, sorted copies (build_processed.py) - anomalies kept
+data/processed/    10 cleaned CSVs (clean_data.py) - anomalies flagged, not dropped
 notebooks/         exploration notebooks
-sql/               SQL queries
+sql/               schema.sql (star schema) + queries.sql (10 analytical queries)
 dashboard/         dashboard code
-reports/           data quality summary + ingestion log
+reports/           data quality summary, cleaning log, load report, query results
+bluestock_mf.db    SQLite database (built by load_db.py)
+data_dictionary.md every table/column with type, keys and business definition
 tests/             data quality tests (pytest)
 ```
 
@@ -24,9 +26,18 @@ pip install -r requirements.txt
 | Command | What it does |
 |---|---|
 | `python data_ingestion.py` | Loads 10 CSVs, prints shape/dtypes/head, explores fund master, validates AMFI codes, writes `reports/day1_data_quality_summary.md` |
-| `python build_processed.py` | Writes typed CSVs to `data/processed/` |
 | `python live_nav_fetch.py` | Fetches live NAV from [mfapi.in](https://api.mfapi.in) for 6 schemes (needs internet). Skips failures, exits 1 if any failed |
 | `pytest -q` | Runs data quality tests |
+
+## Run (Day 2)
+| Command | What it does |
+|---|---|
+| `python clean_data.py` | Cleans all 10 raw CSVs into `data/processed/`, logs every rule to `reports/day2_cleaning_log.md` |
+| `python load_db.py` | Creates `bluestock_mf.db` from `sql/schema.sql`, loads the cleaned CSVs with SQLAlchemy `df.to_sql()`, verifies row counts + FKs (`reports/day2_load_report.md`) |
+| `python run_queries.py` | Runs the 10 queries in `sql/queries.sql`, writes `reports/day2_query_results.md` |
+| `python make_data_dictionary.py` | Regenerates `data_dictionary.md` from the live DB schema |
+
+Star schema: `dim_fund`, `dim_date` + `fact_nav`, `fact_transactions`, `fact_performance`, `fact_aum`, plus supporting facts for SIP, category inflows, folios, holdings and benchmarks. `fact_nav` is on a calendar-day grid: weekends are forward-filled and marked `is_trading_day = 0`.
 
 ## Datasets
 fund_master, nav_history, aum_by_fund_house, monthly_sip_inflows, category_inflows, industry_folio_count, scheme_performance, investor_transactions, portfolio_holdings, benchmark_indices.
@@ -39,4 +50,4 @@ fund_master, nav_history, aum_by_fund_house, monthly_sip_inflows, category_inflo
 - AMFI codes are consistent across all tables (no orphans).
 
 ## Roadmap
-Day 1 ingestion -> EDA -> SQL layer -> performance/risk metrics -> dashboard.
+Day 1 ingestion -> Day 2 cleaning + SQLite -> EDA -> SQL layer -> performance/risk metrics -> dashboard.
