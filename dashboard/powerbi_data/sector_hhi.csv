@@ -1,0 +1,35 @@
+amfi_code,scheme,sub_category,n_holdings,n_sectors,sector_hhi,stock_hhi,top_sector,top_sector_weight,concentration
+119092,Axis Bluechip Fund (R),Large Cap,10.0,7.0,2968.3,2064.9,IT,48.7,High
+148569,Mirae Asset Tax Saver Fund (R),ELSS,9.0,7.0,2550.9,1494.6,Banking,39.8,High
+125498,HDFC Mid-Cap Opportunities Fund (D),Mid Cap,8.0,6.0,2531.6,1524.1,Banking,41.2,High
+102887,UTI Flexi Cap Fund (R),Flexi Cap,10.0,6.0,2513.3,1297.8,Pharma,39.0,High
+149323,DSP Midcap Fund (R),Mid Cap,9.0,7.0,2410.8,1416.2,Pharma,41.3,Moderate
+120505,ICICI Pru Midcap Fund (R),Mid Cap,8.0,7.0,2386.0,1575.1,Pharma,40.7,Moderate
+118635,Nippon India ETF Nifty 50 BeES (D),Index/ETF,8.0,6.0,2375.4,1359.7,IT,39.4,Moderate
+119599,SBI Small Cap Fund (D),Small Cap,8.0,7.0,2323.6,1747.5,Banking,34.1,Moderate
+120506,ICICI Pru Value Discovery Fund (R),Value,9.0,7.0,2313.7,1537.3,Banking,30.4,Moderate
+100033,HDFC Mid-Cap Opportunities Fund (R),Mid Cap,9.0,7.0,2276.5,1475.9,Banking,36.0,Moderate
+119552,SBI Bluechip Fund (D),Large Cap,11.0,7.0,2274.6,1079.9,Automobile,32.5,Moderate
+101207,ABSL Small Cap Fund (R),Small Cap,8.0,6.0,2227.7,2007.4,Pharma,35.1,Moderate
+118633,Nippon India Large Cap Fund (D),Large Cap,11.0,7.0,2212.0,1214.6,Banking,34.2,Moderate
+120504,ICICI Pru Bluechip Fund (D),Large Cap,11.0,8.0,2211.7,1086.5,Banking,35.6,Moderate
+148568,Mirae Asset Emerging Bluechip Fund (R),Large & Mid Cap,8.0,6.0,2181.3,1679.6,Banking,33.8,Moderate
+120841,Kotak Bluechip Fund (R),Large Cap,10.0,7.0,2158.5,1496.5,Pharma,27.5,Moderate
+118632,Nippon India Large Cap Fund (R),Large Cap,8.0,6.0,2071.8,1682.3,Telecom,30.4,Moderate
+148567,Mirae Asset Large Cap Fund (R),Large Cap,8.0,6.0,2012.9,1386.1,Banking,30.8,Moderate
+149324,DSP Small Cap Fund (R),Small Cap,12.0,9.0,1887.0,1186.8,Pharma,32.5,Moderate
+119598,SBI Small Cap Fund (R),Small Cap,12.0,7.0,1881.2,1073.7,IT,31.8,Moderate
+119093,Axis Bluechip Fund (D),Large Cap,10.0,8.0,1842.3,1308.9,IT,26.7,Moderate
+149322,DSP Top 100 Equity Fund (R),Large Cap,9.0,7.0,1827.3,1344.2,Banking,28.6,Moderate
+120503,ICICI Pru Bluechip Fund (R),Large Cap,8.0,7.0,1821.7,1408.7,FMCG,30.7,Moderate
+102885,UTI Nifty 50 Index Fund (R),Index,9.0,8.0,1807.1,1747.1,Utilities,29.0,Moderate
+100016,HDFC Top 100 Fund (R),Large Cap,10.0,8.0,1805.9,1395.3,IT,25.9,Moderate
+101206,ABSL Frontline Equity Fund (R),Large Cap,10.0,7.0,1800.1,1293.1,Banking,25.1,Moderate
+119094,Axis Midcap Fund (R),Mid Cap,9.0,6.0,1750.7,1363.8,FMCG,23.2,Moderate
+125497,HDFC Top 100 Fund (D),Large Cap,8.0,7.0,1724.1,1365.9,IT,26.9,Moderate
+120842,Kotak Emerging Equity Fund (R),Mid Cap,10.0,8.0,1620.9,1274.6,Automobile,26.7,Moderate
+118634,Nippon India Small Cap Fund (R),Small Cap,10.0,8.0,1603.0,1083.6,FMCG,25.2,Moderate
+119095,Axis Small Cap Fund (R),Small Cap,11.0,8.0,1596.1,1096.3,IT,24.3,Moderate
+119551,SBI Bluechip Fund (R),Large Cap,10.0,8.0,1424.9,1187.2,Utilities,21.3,Low
+120843,Kotak Flexicap Fund (R),Flexi Cap,10.0,9.0,1362.1,1286.8,Utilities,19.9,Low
+102886,UTI Mid Cap Fund (R),Mid Cap,11.0,10.0,1240.7,1147.4,Consumer Goods,19.0,Low

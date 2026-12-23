@@ -6,9 +6,9 @@ Python + SQL + dashboard project analysing Indian mutual fund data (10 AMCs, 40 
 ```
 data/raw/          original CSVs (01-10) + live NAV downloads (live_nav_*.csv)
 data/processed/    10 cleaned CSVs (clean_data.py) - anomalies flagged, not dropped
-notebooks/         exploration notebooks
+notebooks/         EDA_Analysis, Performance_Analytics, Advanced_Analytics (.ipynb); src/ holds the .py sources
 sql/               schema.sql (star schema) + queries.sql (10 analytical queries)
-dashboard/         dashboard code
+dashboard/         Power BI kit: data export, theme, DAX measures, build guide
 reports/           data quality summary, cleaning log, load report, query results
 bluestock_mf.db    SQLite database (built by load_db.py)
 data_dictionary.md every table/column with type, keys and business definition
@@ -39,6 +39,17 @@ pip install -r requirements.txt
 
 Star schema: `dim_fund`, `dim_date` + `fact_nav`, `fact_transactions`, `fact_performance`, `fact_aum`, plus supporting facts for SIP, category inflows, folios, holdings and benchmarks. `fact_nav` is on a calendar-day grid: weekends are forward-filled and marked `is_trading_day = 0`.
 
+## Run (analytics)
+| Command | What it does |
+|---|---|
+| `jupyter notebook notebooks/` | Open the 3 notebooks (already executed, outputs included) |
+| `python recommender.py --risk Moderate` | Top 3 funds by Sharpe for a Low / Moderate / High risk appetite |
+| `python dashboard/export_powerbi_data.py` | Writes Power BI-ready CSVs to `dashboard/powerbi_data/` |
+
+Outputs: `reports/charts/*.png` (26 charts), `reports/fund_scorecard.csv`, `alpha_beta.csv`, `var_cvar_report.csv`,
+`sector_hhi.csv`, `sip_continuity.csv`. Shared formulas (CAGR, Sharpe, Sortino, alpha/beta, drawdown, VaR) are in `mf_metrics.py`.
+To rebuild a notebook from its source: `jupytext --to ipynb -o notebooks/X.ipynb notebooks/src/X.py`.
+
 ## Datasets
 fund_master, nav_history, aum_by_fund_house, monthly_sip_inflows, category_inflows, industry_folio_count, scheme_performance, investor_transactions, portfolio_holdings, benchmark_indices.
 
@@ -50,4 +61,4 @@ fund_master, nav_history, aum_by_fund_house, monthly_sip_inflows, category_inflo
 - AMFI codes are consistent across all tables (no orphans).
 
 ## Roadmap
-Day 1 ingestion -> Day 2 cleaning + SQLite -> EDA -> SQL layer -> performance/risk metrics -> dashboard.
+Day 1 ingestion -> Day 2 cleaning + SQLite -> EDA -> performance + advanced analytics -> Power BI dashboard.

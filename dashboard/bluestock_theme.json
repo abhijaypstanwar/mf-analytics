@@ -1,0 +1,27 @@
+{
+  "name": "Bluestock",
+  "dataColors": ["#0B3D91", "#1F77D0", "#4FA3E0", "#00A88F", "#F2A541", "#D1495B", "#7A5195", "#8FB3DE", "#2E4057", "#66C2A5"],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A41",
+  "tableAccent": "#0B3D91",
+  "good": "#00A88F",
+  "neutral": "#F2A541",
+  "bad": "#D1495B",
+  "maximum": "#0B3D91",
+  "center": "#8FB3DE",
+  "minimum": "#EAF2FB",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0B3D91"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1B2A41"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#1B2A41"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0B3D91"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+      "border": [{"show": true, "color": {"solid": {"color": "#D6E4F5"}}, "radius": 8}],
+      "dropShadow": [{"show": true, "preset": "BottomRight"}]
+    }},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F4F8FD"}}, "transparency": 0}]}}
+  }
+}
